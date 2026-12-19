@@ -10,7 +10,7 @@ Los resultados y su análisis están en el informe [protoCore: novedad del GC y 
 | --- | --- |
 | `protocore/` | Benchmarks en C++ contra la biblioteca de protoCore: costo de las escrituras a objetos mutables, sin GC y con GC |
 | `protost/` | La batería de cargas en protoST: cálculo, colecciones, objetos, colector y actores |
-| `cuis/` | El código equivalente para Cuis, exportado de la imagen, y los scripts para correrlo sin interfaz gráfica |
+| `cuis/` | El código equivalente para Cuis, como paquete, y los scripts para correrlo sin interfaz gráfica |
 | `results/` | Las salidas de las corridas del 18 y 19 de diciembre de 2026 en una Apple M4 Pro |
 
 ## protoCore (C++)
@@ -31,7 +31,7 @@ Imprime una línea por carga: nombre, mejor tiempo de 3 corridas en microsegundo
 
 ## Cuis
 
-`cuis/ProtoCoreComparison.st` es un fileOut de la categoría `ProtoCoreComparison`; no es un paquete. Contiene:
+`cuis/ProtoCoreComparison.pck.st` es el paquete `ProtoCoreComparison`. Se instala desde el File List de Cuis o con `CodePackageFile installPackage: 'cuis/ProtoCoreComparison.pck.st' asFileEntry`. Contiene:
 
 - `MutableWriteBenchmark` y sus clases auxiliares: el equivalente de los benchmarks de `protocore/`, con uno o varios procesos de Smalltalk.
 - `ComparisonSuite`, `ComparisonWorkload` y `WorkloadPair`: el equivalente de `protost/comparison_benchmarks.st`.
@@ -50,10 +50,10 @@ En una imagen con el código cargado:
 
 Para correr los benchmarks de escrituras sin interfaz gráfica, sobre una copia de una imagen limpia:
 
-    Squeak -headless Cuis.image -l cuis/ProtoCoreComparison.st -s cuis/measure-single-process.st
-    Squeak -headless Cuis.image -l cuis/ProtoCoreComparison.st -s cuis/measure-processes.st
+    Squeak -headless Cuis.image -l cuis/ProtoCoreComparison.pck.st -s cuis/measure-single-process.st
+    Squeak -headless Cuis.image -l cuis/ProtoCoreComparison.pck.st -s cuis/measure-processes.st
 
-Los dos scripts escriben su reporte en un archivo relativo al directorio de usuario de Cuis. En Cuis 7.9 falta `Time class>>utcMicrosecondClock`; `cuis/cuis-7.9-clock.st` lo define y se carga antes con otro `-s`.
+Con `-l` el código se carga sin registrarse como paquete, que alcanza para medir. Los dos scripts escriben su reporte en un archivo relativo al directorio de usuario de Cuis. En Cuis 7.9 falta `Time class>>utcMicrosecondClock`; `cuis/cuis-7.9-clock.st` lo define y se carga antes con otro `-s`.
 
 ## Resultados
 
