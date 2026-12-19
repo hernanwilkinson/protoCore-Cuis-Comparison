@@ -2,7 +2,7 @@
 
 Benchmarks que comparan protoCore y protoST con Cuis Smalltalk sobre la OpenSmalltalk VM. No forman parte de protoCore ni de protoST: los usan ya compilados, sin modificarlos.
 
-Los resultados y su análisis están en el informe "protoCore: novedad del GC y costo de las escrituras mutables".
+Los resultados y su análisis están en el informe [protoCore: novedad del GC y costo de las escrituras mutables](https://claude.ai/artifact/6KkomU5MKYJVRowesPC4Qb).
 
 ## Contenido
 
