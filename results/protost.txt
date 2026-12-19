@@ -1,0 +1,33 @@
+# single thread: name, best microseconds of 3, checksum
+fibonacci-30 194816 832040
+integer-arithmetic-3M 132808 900008100002
+large-integer-products-200 16673 68155800
+float-series-2M 228199 1644933
+fraction-series-400 6717557 89352
+ordered-collection-growth-1M 230419 500000500000
+array-stores-3M 573825 2999500500
+dictionary-access-300k 173286 90000300000
+string-keyed-dictionary-100k 256962 10000100000
+set-membership-200k 163865 200000
+collection-pipeline-500k 192482 83333166666
+string-streaming-200k 522273 1488895
+string-concatenation-50k 21577 50000
+exception-handling-100k 3224405 50000
+object-churn-2M 1445855 2000001000000
+instance-variable-updates-2M 271803 2000000
+updates-2M-on-10k-objects 654468 19950005000
+updates-2M-on-300k-objects 1449241 555000150000
+new-object-updates-1M-on-300k-objects 1718871 900000
+# collector: fastest and slowest batch of 10000 allocations, 300 batches, with 300k live objects
+churn-batches-with-live-set 3959394 #(6924 29787)
+# concurrency: name, best microseconds of 3, checksum
+fibonacci-27-x8-sequential 391400 1571344
+fibonacci-27-x8-actors 55555 1571344
+object-churn-500k-x8-sequential 5048237 1000002000000
+object-churn-500k-x8-actors 964624 1000002000000
+collection-growth-300k-x8-sequential 1277752 360001200000
+collection-growth-300k-x8-actors 415000 360001200000
+dictionary-access-100k-x8-sequential 489656 80000800000
+dictionary-access-100k-x8-actors 168083 80000800000
+round-trips-50k 604903 1250025000
+shared-counter-8x20k 342298 160000

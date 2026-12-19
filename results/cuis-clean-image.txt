@@ -1,0 +1,77 @@
+Open Smalltalk Cog[Spur] VM [CoInterpreterPrimitives VMMaker.oscog-eem.3811] 7.20261019.2114
+7.28 gigaBytecodes/second; 496.60 megaSends/second
+
+subjects 1
+traverse: 3.28 ns/write, batch microseconds: median 20 p99 29 slowest 116, 0 scavenges in 0 ms, 0 full collections in 0 ms
+write in place: 3.28 ns/write, batch microseconds: median 20 p99 29 slowest 102, 0 scavenges in 0 ms, 0 full collections in 0 ms
+functional update: 6.76 ns/write, batch microseconds: median 41 p99 141 slowest 1228, 1507 scavenges in 171 ms, 0 full collections in 0 ms
+allocate: 6.49 ns/write, batch microseconds: median 40 p99 64 slowest 1236, 628 scavenges in 78 ms, 0 full collections in 0 ms
+write new objects in place: 6.55 ns/write, batch microseconds: median 41 p99 65 slowest 1173, 622 scavenges in 79 ms, 0 full collections in 0 ms
+
+subjects 256
+traverse: 3.12 ns/write, batch microseconds: median 19 p99 27 slowest 127, 0 scavenges in 0 ms, 0 full collections in 0 ms
+write in place: 3.22 ns/write, batch microseconds: median 21 p99 27 slowest 484, 0 scavenges in 0 ms, 0 full collections in 0 ms
+functional update: 6.58 ns/write, batch microseconds: median 40 p99 149 slowest 1248, 1547 scavenges in 186 ms, 0 full collections in 0 ms
+allocate: 6.39 ns/write, batch microseconds: median 40 p99 61 slowest 1264, 637 scavenges in 87 ms, 0 full collections in 0 ms
+write new objects in place: 6.42 ns/write, batch microseconds: median 40 p99 61 slowest 1274, 635 scavenges in 86 ms, 0 full collections in 0 ms
+
+subjects 4096
+traverse: 3.23 ns/write, batch microseconds: median 20 p99 28 slowest 87, 0 scavenges in 0 ms, 0 full collections in 0 ms
+write in place: 3.34 ns/write, batch microseconds: median 21 p99 28 slowest 90, 0 scavenges in 0 ms, 0 full collections in 0 ms
+functional update: 7.64 ns/write, batch microseconds: median 45 p99 198 slowest 1294, 1332 scavenges in 225 ms, 0 full collections in 0 ms
+allocate: 6.59 ns/write, batch microseconds: median 41 p99 63 slowest 1286, 618 scavenges in 107 ms, 0 full collections in 0 ms
+write new objects in place: 6.55 ns/write, batch microseconds: median 40 p99 62 slowest 1341, 621 scavenges in 122 ms, 0 full collections in 0 ms
+
+subjects 65536
+traverse: 4.20 ns/write, batch microseconds: median 27 p99 36 slowest 191, 0 scavenges in 0 ms, 0 full collections in 0 ms
+write in place: 5.72 ns/write, batch microseconds: median 37 p99 47 slowest 211, 0 scavenges in 0 ms, 0 full collections in 0 ms
+functional update: 9.48 ns/write, batch microseconds: median 59 p99 155 slowest 667, 1075 scavenges in 101 ms, 0 full collections in 0 ms
+allocate: 7.22 ns/write, batch microseconds: median 45 p99 76 slowest 213, 564 scavenges in 54 ms, 0 full collections in 0 ms
+write new objects in place: 33.05 ns/write, batch microseconds: median 81 p99 669 slowest 33254, 2961 scavenges in 1553 ms, 12 full collections in 334 ms
+
+subjects 262144
+traverse: 5.98 ns/write, batch microseconds: median 35 p99 94 slowest 1583, 0 scavenges in 0 ms, 0 full collections in 0 ms
+write in place: 7.72 ns/write, batch microseconds: median 43 p99 116 slowest 306, 0 scavenges in 0 ms, 0 full collections in 0 ms
+functional update: 13.95 ns/write, batch microseconds: median 75 p99 285 slowest 774, 730 scavenges in 155 ms, 0 full collections in 0 ms
+allocate: 8.99 ns/write, batch microseconds: median 55 p99 97 slowest 438, 453 scavenges in 84 ms, 0 full collections in 0 ms
+write new objects in place: 39.74 ns/write, batch microseconds: median 89 p99 687 slowest 47921, 2938 scavenges in 1506 ms, 9 full collections in 409 ms
+
+===== Procesos de Smalltalk, imagen limpia de Cuis 7.9, 2 segundos por configuración =====
+Open Smalltalk Cog[Spur] VM [CoInterpreterPrimitives VMMaker.oscog-eem.3811] 7.20261019.2114
+6.92 gigaBytecodes/second; 481.43 megaSends/second
+subjects 1 processes 1
+  write in place: 3.33 ns/write, 300.1 million writes/s, batch microseconds: median 21 p99 32 slowest 96, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.70 ns/write, 149.1 million writes/s, batch microseconds: median 41 p99 71 slowest 1165, 405 scavenges in 62 ms, 0 full collections in 0 ms
+subjects 1 processes 2
+  write in place: 3.29 ns/write, 303.4 million writes/s, batch microseconds: median 21 p99 31 slowest 108, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.66 ns/write, 149.9 million writes/s, batch microseconds: median 41 p99 67 slowest 1253, 407 scavenges in 67 ms, 0 full collections in 0 ms
+subjects 1 processes 4
+  write in place: 3.28 ns/write, 304.3 million writes/s, batch microseconds: median 21 p99 31 slowest 94, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.67 ns/write, 149.6 million writes/s, batch microseconds: median 41 p99 68 slowest 1254, 406 scavenges in 67 ms, 0 full collections in 0 ms
+subjects 1 processes 8
+  write in place: 3.31 ns/write, 301.5 million writes/s, batch microseconds: median 21 p99 30 slowest 88, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.70 ns/write, 148.9 million writes/s, batch microseconds: median 41 p99 70 slowest 1171, 405 scavenges in 63 ms, 0 full collections in 0 ms
+subjects 4096 processes 1
+  write in place: 3.34 ns/write, 298.5 million writes/s, batch microseconds: median 21 p99 30 slowest 92, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.55 ns/write, 152.5 million writes/s, batch microseconds: median 40 p99 66 slowest 1181, 414 scavenges in 89 ms, 0 full collections in 0 ms
+subjects 4096 processes 2
+  write in place: 3.38 ns/write, 294.7 million writes/s, batch microseconds: median 21 p99 35 slowest 164, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.64 ns/write, 150.3 million writes/s, batch microseconds: median 40 p99 71 slowest 1328, 409 scavenges in 98 ms, 0 full collections in 0 ms
+subjects 4096 processes 4
+  write in place: 3.34 ns/write, 298.5 million writes/s, batch microseconds: median 21 p99 25 slowest 80, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.54 ns/write, 152.6 million writes/s, batch microseconds: median 40 p99 57 slowest 1159, 415 scavenges in 98 ms, 0 full collections in 0 ms
+subjects 4096 processes 8
+  write in place: 3.33 ns/write, 299.6 million writes/s, batch microseconds: median 21 p99 26 slowest 112, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 6.55 ns/write, 152.3 million writes/s, batch microseconds: median 40 p99 58 slowest 1242, 414 scavenges in 100 ms, 0 full collections in 0 ms
+subjects 65536 processes 1
+  write in place: 5.25 ns/write, 190.3 million writes/s, batch microseconds: median 33 p99 42 slowest 287, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 32.75 ns/write, 30.5 million writes/s, batch microseconds: median 80 p99 640 slowest 31555, 1996 scavenges in 1035 ms, 8 full collections in 227 ms
+subjects 65536 processes 2
+  write in place: 5.06 ns/write, 197.2 million writes/s, batch microseconds: median 32 p99 39 slowest 124, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 22.53 ns/write, 44.4 million writes/s, batch microseconds: median 67 p99 629 slowest 28901, 1745 scavenges in 879 ms, 7 full collections in 194 ms
+subjects 65536 processes 4
+  write in place: 5.06 ns/write, 196.9 million writes/s, batch microseconds: median 32 p99 39 slowest 557, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 22.94 ns/write, 43.6 million writes/s, batch microseconds: median 69 p99 641 slowest 30008, 1715 scavenges in 889 ms, 7 full collections in 197 ms
+subjects 65536 processes 8
+  write in place: 5.07 ns/write, 196.7 million writes/s, batch microseconds: median 32 p99 39 slowest 236, 0 scavenges in 0 ms, 0 full collections in 0 ms
+  write new objects in place: 33.55 ns/write, 29.8 million writes/s, batch microseconds: median 82 p99 664 slowest 30892, 1948 scavenges in 1028 ms, 8 full collections in 229 ms

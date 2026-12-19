@@ -1,0 +1,33 @@
+# Open Smalltalk Cog[Spur] VM [CoInterpreterPrimitives VMMaker.oscog-eem.3811] 7.20261019.2114
+# single thread: name, best microseconds of 3, checksum
+fibonacci-30 7236 832040
+integer-arithmetic-3M 16639 900008100002
+large-integer-products-200 11234 68155800
+float-series-2M 9854 1644933
+fraction-series-400 777 89352
+ordered-collection-growth-1M 11321 500000500000
+array-stores-3M 8733 2999500500
+dictionary-access-300k 62658 90000300000
+string-keyed-dictionary-100k 49063 10000100000
+set-membership-200k 33887 200000
+collection-pipeline-500k 16169 83333166666
+string-streaming-200k 15517 1488895
+string-concatenation-50k 323209 50000
+exception-handling-100k 15068 50000
+object-churn-2M 14842 2000001000000
+instance-variable-updates-2M 3950 2000000
+updates-2M-on-10k-objects 9187 19950005000
+updates-2M-on-300k-objects 10274 555000150000
+new-object-updates-1M-on-300k-objects 30570 900000
+churn-batches-with-live-set 22259 #(64 99)
+# concurrency: name, best microseconds of 3, checksum
+fibonacci-27-x8-sequential 13443 1571344
+fibonacci-27-x8-processes 13543 1571344
+object-churn-500k-x8-sequential 33996 1000002000000
+object-churn-500k-x8-processes 34366 1000002000000
+collection-growth-300k-x8-sequential 53724 360001200000
+collection-growth-300k-x8-processes 53305 360001200000
+dictionary-access-100k-x8-sequential 130121 80000800000
+dictionary-access-100k-x8-processes 129568 80000800000
+round-trips-50k 12847 1250025000
+shared-counter-8x20k 5775 160000
