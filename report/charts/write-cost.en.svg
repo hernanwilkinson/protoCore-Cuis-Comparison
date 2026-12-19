@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 420' width='760' height='420' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' role='img'>
+<title>A mutable write goes from 23 to 834 ns as live mutables grow</title>
+<rect width='760' height='420' fill='#ffffff'/>
+<text x='20.0' y='30.0' font-size='15' fill='#1f2937' text-anchor='start' font-weight='600'>A mutable write goes from 23 to 834 ns as live mutables grow</text>
+<text x='20.0' y='52.0' font-size='12' fill='#6b7280' text-anchor='start' font-weight='normal'>Nanoseconds per write (log scale)</text>
+<line x1='70' x2='545' y1='320.3' y2='320.3' stroke='#e5e7eb'/>
+<text x='62.0' y='324.3' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>1</text>
+<line x1='70' x2='545' y1='244.5' y2='244.5' stroke='#e5e7eb'/>
+<text x='62.0' y='248.5' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>10</text>
+<line x1='70' x2='545' y1='168.7' y2='168.7' stroke='#e5e7eb'/>
+<text x='62.0' y='172.7' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>100</text>
+<line x1='70' x2='545' y1='92.8' y2='92.8' stroke='#e5e7eb'/>
+<text x='62.0' y='96.8' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>1,000</text>
+<text x='70.0' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>1</text>
+<text x='188.8' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>256</text>
+<text x='307.5' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>4,096</text>
+<text x='426.2' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>65,536</text>
+<text x='545.0' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>262,144</text>
+<text x='307.5' y='404.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>Live objects</text>
+<polyline points='70.0,217.1 188.8,209.4 307.5,167.4 426.2,113.9 545.0,98.8' fill='none' stroke='#1d4ed8' stroke-width='2.5'/>
+<circle cx='70.0' cy='217.1' r='3.5' fill='#1d4ed8'/>
+<circle cx='188.8' cy='209.4' r='3.5' fill='#1d4ed8'/>
+<circle cx='307.5' cy='167.4' r='3.5' fill='#1d4ed8'/>
+<circle cx='426.2' cy='113.9' r='3.5' fill='#1d4ed8'/>
+<circle cx='545.0' cy='98.8' r='3.5' fill='#1d4ed8'/>
+<text x='557.0' y='102.8' font-size='12' fill='#1d4ed8' text-anchor='start' font-weight='600'>Mutable, with GC: 834</text>
+<polyline points='70.0,209.4 188.8,210.6 307.5,166.7 426.2,119.6 545.0,107.6' fill='none' stroke='#60a5fa' stroke-width='2.5' stroke-dasharray='6 4'/>
+<circle cx='70.0' cy='209.4' r='3.5' fill='#60a5fa'/>
+<circle cx='188.8' cy='210.6' r='3.5' fill='#60a5fa'/>
+<circle cx='307.5' cy='166.7' r='3.5' fill='#60a5fa'/>
+<circle cx='426.2' cy='119.6' r='3.5' fill='#60a5fa'/>
+<circle cx='545.0' cy='107.6' r='3.5' fill='#60a5fa'/>
+<text x='557.0' y='117.8' font-size='12' fill='#60a5fa' text-anchor='start' font-weight='600'>Mutable, no GC: 639</text>
+<polyline points='70.0,238.5 188.8,238.5 307.5,235.9 426.2,225.1 545.0,189.6' fill='none' stroke='#047857' stroke-width='2.5'/>
+<circle cx='70.0' cy='238.5' r='3.5' fill='#047857'/>
+<circle cx='188.8' cy='238.5' r='3.5' fill='#047857'/>
+<circle cx='307.5' cy='235.9' r='3.5' fill='#047857'/>
+<circle cx='426.2' cy='225.1' r='3.5' fill='#047857'/>
+<circle cx='545.0' cy='189.6' r='3.5' fill='#047857'/>
+<text x='557.0' y='193.6' font-size='12' fill='#047857' text-anchor='start' font-weight='600'>Immutable: 53</text>
+<polyline points='70.0,337.2 188.8,337.2 307.5,327.7 426.2,314.3 545.0,301.0' fill='none' stroke='#6b7280' stroke-width='2.5'/>
+<circle cx='70.0' cy='337.2' r='3.5' fill='#6b7280'/>
+<circle cx='188.8' cy='337.2' r='3.5' fill='#6b7280'/>
+<circle cx='307.5' cy='327.7' r='3.5' fill='#6b7280'/>
+<circle cx='426.2' cy='314.3' r='3.5' fill='#6b7280'/>
+<circle cx='545.0' cy='301.0' r='3.5' fill='#6b7280'/>
+<text x='557.0' y='305.0' font-size='12' fill='#6b7280' text-anchor='start' font-weight='600'>Native: 1.8</text>
+</svg>

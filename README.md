@@ -1,43 +1,46 @@
 # protoCore-Cuis-Comparison
 
-Benchmarks que comparan protoCore y protoST con Cuis Smalltalk sobre la OpenSmalltalk VM. No forman parte de protoCore ni de protoST: los usan ya compilados, sin modificarlos.
+**English** | [Español](README.es.md)
 
-Los resultados y su análisis están en el informe [protoCore: novedad del GC y costo de las escrituras mutables](https://claude.ai/artifact/6KkomU5MKYJVRowesPC4Qb).
+Benchmarks that compare protoCore and protoST with Cuis Smalltalk on the OpenSmalltalk VM. They are not part of protoCore or protoST: they use both already built, without modifying them.
 
-## Contenido
+The results and their analysis are in the report [protoCore: novelty of the GC and cost of mutable writes](report/report.en.md).
 
-| Carpeta | Qué tiene |
+## Contents
+
+| Folder | What it holds |
 | --- | --- |
-| `protocore/` | Benchmarks en C++ contra la biblioteca de protoCore: costo de las escrituras a objetos mutables, sin GC y con GC |
-| `protost/` | La batería de cargas en protoST: cálculo, colecciones, objetos, colector y actores |
-| `cuis/` | El código equivalente para Cuis, como paquete, y los scripts para correrlo sin interfaz gráfica |
-| `results/` | Las salidas de las corridas del 18 y 19 de diciembre de 2026 en una Apple M4 Pro |
+| `protocore/` | C++ benchmarks against the protoCore library: cost of writes to mutable objects, without GC and with GC |
+| `protost/` | The workload suite in protoST: arithmetic, collections, objects, collector and actors |
+| `cuis/` | The equivalent code for Cuis, as a package, and the scripts to run it without a window |
+| `report/` | The report, in Spanish and English, with its charts and the script that draws them |
+| `results/` | The output of the runs of December 18 and 19, 2026 on an Apple M4 Pro |
 
 ## protoCore (C++)
 
-Requiere protoCore compilado en Release. Desde esta carpeta, con `PROTOCORE` apuntando al repo de protoCore:
+Requires protoCore built in Release mode. From this folder, with `PROTOCORE` pointing to the protoCore repository:
 
     clang++ -std=c++20 -O2 -I$PROTOCORE/headers protocore/mutable_write_bench.cpp -L$PROTOCORE/build -lprotoCore -Wl,-rpath,$PROTOCORE/build -o build/mutable_write_bench
     clang++ -std=c++20 -O2 -I$PROTOCORE/headers protocore/mutable_write_gc_bench.cpp -L$PROTOCORE/build -lprotoCore -Wl,-rpath,$PROTOCORE/build -o build/mutable_write_gc_bench
 
-- `mutable_write_bench <mut|imm|native> <objetos> <threads> <escrituras por thread>`: sin GC.
-- `mutable_write_gc_bench <mut|mutnew|imm> <gc|nogc> <objetos> <threads> <segundos> [máximo de escrituras por thread]`: con el heap adaptativo y threads de protoCore. `mutnew` guarda un objeto recién creado en lugar de un entero.
+- `mutable_write_bench <mut|imm|native> <objects> <threads> <writes per thread>`: without GC.
+- `mutable_write_gc_bench <mut|mutnew|imm> <gc|nogc> <objects> <threads> <seconds> [maximum writes per thread]`: with the adaptive heap and protoCore threads. `mutnew` stores a newly created object instead of an integer.
 
 ## protoST
 
     protost protost/comparison_benchmarks.st
 
-Imprime una línea por carga: nombre, mejor tiempo de 3 corridas en microsegundos, y un checksum que tiene que coincidir con el de Cuis.
+Prints one line per workload: name, best time of 3 runs in microseconds, and a checksum that has to match the one from Cuis.
 
 ## Cuis
 
-`cuis/ProtoCoreComparison.pck.st` es el paquete `ProtoCoreComparison`. Se instala desde el File List de Cuis o con `CodePackageFile installPackage: 'cuis/ProtoCoreComparison.pck.st' asFileEntry`. Contiene:
+`cuis/ProtoCoreComparison.pck.st` is the `ProtoCoreComparison` package. Install it from the Cuis File List or with `CodePackageFile installPackage: 'cuis/ProtoCoreComparison.pck.st' asFileEntry`. It holds:
 
-- `MutableWriteBenchmark` y sus clases auxiliares: el equivalente de los benchmarks de `protocore/`, con uno o varios procesos de Smalltalk.
-- `ComparisonSuite`, `ComparisonWorkload` y `WorkloadPair`: el equivalente de `protost/comparison_benchmarks.st`.
-- `MutableWriteBenchmarkTest` y `ComparisonWorkloadTest`: sus tests.
+- `MutableWriteBenchmark` and its helper classes: the equivalent of the benchmarks in `protocore/`, with one or several Smalltalk processes.
+- `ComparisonSuite`, `ComparisonWorkload` and `WorkloadPair`: the equivalent of `protost/comparison_benchmarks.st`.
+- `MutableWriteBenchmarkTest` and `ComparisonWorkloadTest`: their tests.
 
-En una imagen con el código cargado:
+In an image with the code loaded:
 
     | suite |
     suite := ComparisonSuite sizedAsInProtoST.
@@ -48,17 +51,17 @@ En una imagen con el código cargado:
         suite reportParallelWorkloadsOn: report.
         suite reportMessagingOn: report ]
 
-Para correr los benchmarks de escrituras sin interfaz gráfica, sobre una copia de una imagen limpia:
+To run the write benchmarks without a window, on a copy of a clean image:
 
     Squeak -headless Cuis.image -l cuis/ProtoCoreComparison.pck.st -s cuis/measure-single-process.st
     Squeak -headless Cuis.image -l cuis/ProtoCoreComparison.pck.st -s cuis/measure-processes.st
 
-Con `-l` el código se carga sin registrarse como paquete, que alcanza para medir. Los dos scripts escriben su reporte en un archivo relativo al directorio de usuario de Cuis. En Cuis 7.9 falta `Time class>>utcMicrosecondClock`; `cuis/cuis-7.9-clock.st` lo define y se carga antes con otro `-s`.
+With `-l` the code is loaded without being registered as a package, which is enough for measuring. Both scripts write their report to a file relative to the Cuis user directory. Cuis 7.9 lacks `Time class>>utcMicrosecondClock`; `cuis/cuis-7.9-clock.st` defines it and is loaded first with another `-s`.
 
-## Resultados
+## Results
 
-| Archivo | Corrida |
+| File | Run |
 | --- | --- |
-| `results/protost.txt` | `comparison_benchmarks.st` en protoST 0.17.6 sobre protoCore 3.7.0 |
-| `results/cuis.txt` | La misma batería en Cuis 7.11 sobre la OpenSmalltalk VM estándar |
-| `results/cuis-clean-image.txt` | Los benchmarks de escrituras en una imagen limpia de Cuis 7.9, con uno y con varios procesos |
+| `results/protost.txt` | `comparison_benchmarks.st` on protoST 0.17.6 over protoCore 3.7.0 |
+| `results/cuis.txt` | The same suite on Cuis 7.11 over the standard OpenSmalltalk VM |
+| `results/cuis-clean-image.txt` | The write benchmarks on a clean Cuis 7.9 image, with one and with several processes |

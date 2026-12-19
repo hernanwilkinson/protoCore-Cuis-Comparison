@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 420' width='760' height='420' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif' role='img'>
+<title>Escribir en el lugar en Cuis cuesta entre 7 y 110 veces menos que en protoCore</title>
+<rect width='760' height='420' fill='#ffffff'/>
+<text x='20.0' y='30.0' font-size='15' fill='#1f2937' text-anchor='start' font-weight='600'>Escribir en el lugar en Cuis cuesta entre 7 y 110 veces menos que en protoCore</text>
+<text x='20.0' y='52.0' font-size='12' fill='#6b7280' text-anchor='start' font-weight='normal'>Nanosegundos por operación (escala logarítmica)</text>
+<line x1='70' x2='545' y1='360.0' y2='360.0' stroke='#e5e7eb'/>
+<text x='62.0' y='364.0' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>1</text>
+<line x1='70' x2='545' y1='272.1' y2='272.1' stroke='#e5e7eb'/>
+<text x='62.0' y='276.1' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>10</text>
+<line x1='70' x2='545' y1='184.3' y2='184.3' stroke='#e5e7eb'/>
+<text x='62.0' y='188.3' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>100</text>
+<line x1='70' x2='545' y1='96.4' y2='96.4' stroke='#e5e7eb'/>
+<text x='62.0' y='100.4' font-size='12' fill='#6b7280' text-anchor='end' font-weight='normal'>1.000</text>
+<text x='70.0' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>1</text>
+<text x='188.8' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>256</text>
+<text x='307.5' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>4.096</text>
+<text x='426.2' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>65.536</text>
+<text x='545.0' y='380.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>262.144</text>
+<text x='307.5' y='404.0' font-size='12' fill='#6b7280' text-anchor='middle' font-weight='normal'>Objetos vivos</text>
+<polyline points='70.0,240.4 188.8,231.5 307.5,182.8 426.2,120.9 545.0,103.4' fill='none' stroke='#1d4ed8' stroke-width='2.5'/>
+<circle cx='70.0' cy='240.4' r='3.5' fill='#1d4ed8'/>
+<circle cx='188.8' cy='231.5' r='3.5' fill='#1d4ed8'/>
+<circle cx='307.5' cy='182.8' r='3.5' fill='#1d4ed8'/>
+<circle cx='426.2' cy='120.9' r='3.5' fill='#1d4ed8'/>
+<circle cx='545.0' cy='103.4' r='3.5' fill='#1d4ed8'/>
+<text x='557.0' y='107.4' font-size='12' fill='#1d4ed8' text-anchor='start' font-weight='600'>protoCore, mutable: 834</text>
+<polyline points='70.0,265.2 188.8,265.2 307.5,262.1 426.2,249.7 545.0,208.5' fill='none' stroke='#60a5fa' stroke-width='2.5' stroke-dasharray='6 4'/>
+<circle cx='70.0' cy='265.2' r='3.5' fill='#60a5fa'/>
+<circle cx='188.8' cy='265.2' r='3.5' fill='#60a5fa'/>
+<circle cx='307.5' cy='262.1' r='3.5' fill='#60a5fa'/>
+<circle cx='426.2' cy='249.7' r='3.5' fill='#60a5fa'/>
+<circle cx='545.0' cy='208.5' r='3.5' fill='#60a5fa'/>
+<text x='557.0' y='212.5' font-size='12' fill='#60a5fa' text-anchor='start' font-weight='600'>protoCore, inmutable: 53</text>
+<polyline points='70.0,286.9 188.8,288.0 307.5,282.6 426.2,274.1 545.0,259.3' fill='none' stroke='#f59e0b' stroke-width='2.5' stroke-dasharray='6 4'/>
+<circle cx='70.0' cy='286.9' r='3.5' fill='#f59e0b'/>
+<circle cx='188.8' cy='288.0' r='3.5' fill='#f59e0b'/>
+<circle cx='307.5' cy='282.6' r='3.5' fill='#f59e0b'/>
+<circle cx='426.2' cy='274.1' r='3.5' fill='#f59e0b'/>
+<circle cx='545.0' cy='259.3' r='3.5' fill='#f59e0b'/>
+<text x='557.0' y='263.3' font-size='12' fill='#f59e0b' text-anchor='start' font-weight='600'>Cuis, copia modificada: 14</text>
+<polyline points='70.0,314.4 188.8,315.6 307.5,314.4 426.2,293.6 545.0,282.1' fill='none' stroke='#b45309' stroke-width='2.5'/>
+<circle cx='70.0' cy='314.4' r='3.5' fill='#b45309'/>
+<circle cx='188.8' cy='315.6' r='3.5' fill='#b45309'/>
+<circle cx='307.5' cy='314.4' r='3.5' fill='#b45309'/>
+<circle cx='426.2' cy='293.6' r='3.5' fill='#b45309'/>
+<circle cx='545.0' cy='282.1' r='3.5' fill='#b45309'/>
+<text x='557.0' y='286.1' font-size='12' fill='#b45309' text-anchor='start' font-weight='600'>Cuis, en el lugar: 7,7</text>
+</svg>
